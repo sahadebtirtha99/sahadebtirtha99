@@ -1,1104 +1,1368 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123B32">
+<meta name="theme-color" content="#071410">
 
 <title>Debtirtha Saha | Official Portfolio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --navy: #123B32;
-  --navy-light: #1A4B3F;
-  --gold: #C8A96B;
-  --gold-light: #E2CFA2;
-  --white: #F6F3EA;
-  --cream: #F6F3EA;
-  --muted: #B7C9BF;
-  --border: rgba(246,243,234,.12);
+    --bg:#071410;
+    --bg2:#0d211b;
+    --gold:#C8A96B;
+    --lightgold:#E2CFA2;
+    --white:#f5f5ef;
+    --muted:#aab8af;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
 }
 
 body {
-  font-family: "DM Sans", sans-serif;
-  background: var(--navy);
-  color: var(--white);
-  line-height: 1.7;
-  overflow-x: hidden;
+    background:var(--bg);
+    color:var(--white);
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+    text-decoration:none;
+    color:inherit;
 }
 
 button {
-  font-family: inherit;
+    font-family:inherit;
 }
 
-.container {
-  width: min(1120px, 90%);
-  margin: auto;
+/* CINEMATIC INTRO */
+
+#intro {
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    background:radial-gradient(ellipse at center,#14271e 0%,#07110c 48%,#010302 100%);
+    opacity:1;
+    visibility:visible;
+    transition:opacity 1.8s cubic-bezier(.65,0,.35,1),visibility 1.8s;
+}
+
+#intro.hide {
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+#stars {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+}
+
+.ambient-glow {
+    position:absolute;
+    width:min(75vw,650px);
+    aspect-ratio:1;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(200,169,107,.16),rgba(200,169,107,.035) 40%,transparent 70%);
+    animation:ambient 7s ease-in-out infinite alternate;
+}
+
+.intro-content {
+    position:relative;
+    z-index:3;
+    width:100%;
+    padding:20px;
+    text-align:center;
+    animation:contentEnter 2s cubic-bezier(.16,1,.3,1) both;
+}
+
+.orb {
+    position:relative;
+    width:18px;
+    height:18px;
+    margin:auto;
+}
+
+.orb-core {
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:var(--lightgold);
+    box-shadow:0 0 15px var(--gold),0 0 35px var(--gold);
+    animation:corePulse 2.5s ease-in-out infinite;
+}
+
+.orb-ring {
+    position:absolute;
+    inset:-5px;
+    border:1px solid var(--lightgold);
+    border-radius:50%;
+    animation:ringExpand 3.5s cubic-bezier(.16,1,.3,1) both;
+}
+
+.orb-ring.second { animation-delay:.45s; }
+.orb-ring.third { animation-delay:.9s; }
+
+.intro-name {
+    margin-top:65px;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(36px,9vw,88px);
+    font-weight:600;
+    letter-spacing:clamp(5px,1.5vw,15px);
+    color:var(--lightgold);
+    opacity:0;
+    transform:translateY(25px) scale(.94);
+    filter:blur(12px);
+    text-shadow:0 0 35px rgba(200,169,107,.4);
+    animation:nameReveal 2.2s cubic-bezier(.16,1,.3,1) 1.7s forwards;
+}
+
+.intro-line {
+    width:0;
+    height:1px;
+    margin:20px auto;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    animation:lineReveal 1.8s ease 2.8s forwards;
+}
+
+.intro-subtitle {
+    font-size:10px;
+    letter-spacing:6px;
+    color:#eee5d2;
+    opacity:0;
+    transform:translateY(12px);
+    animation:subtitleReveal 1.5s ease 3s forwards;
+}
+
+.intro-caption {
+    margin-top:40px;
+    font-size:9px;
+    letter-spacing:4px;
+    color:rgba(226,207,162,.6);
+    opacity:0;
+    animation:captionReveal 1.5s ease 3.5s forwards;
+}
+
+.intro-skip {
+    position:absolute;
+    bottom:32px;
+    right:25px;
+    padding:11px 22px;
+    background:rgba(200,169,107,.05);
+    border:1px solid rgba(200,169,107,.4);
+    border-radius:30px;
+    color:var(--lightgold);
+    font-size:10px;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.intro-skip:hover {
+    background:var(--gold);
+    color:#071410;
+}
+
+@keyframes ringExpand {
+    0% { transform:scale(.1); opacity:0; }
+    25% {opacity:1;}
+    100% { transform:scale(16); opacity:0; }
+}
+
+@keyframes corePulse {
+    0%,100% {transform:scale(.8);opacity:.7;}
+    50% {transform:scale(1.25);opacity:1;}
+}
+
+@keyframes nameReveal {
+    to {
+        opacity:1;
+        transform:translateY(0) scale(1);
+        filter:blur(0);
+    }
+}
+
+@keyframes lineReveal { to {width:190px;} }
+
+@keyframes subtitleReveal {
+    to {opacity:1;transform:translateY(0);}
+}
+
+@keyframes captionReveal { to {opacity:1;} }
+@keyframes contentEnter { to {transform:translateY(0);} }
+
+@keyframes ambient {
+    from {transform:scale(.85);opacity:.5;}
+    to {transform:scale(1.15);opacity:1;}
 }
 
 /* NAVBAR */
 
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 999;
-  background: rgba(18,59,50,.96);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+header {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(7,20,16,.88);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(200,169,107,.15);
 }
 
-.nav-inner {
-  min-height: 78px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+.navbar {
+    max-width:1200px;
+    margin:auto;
+    padding:19px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
 }
 
 .logo {
-  font-family: "Playfair Display", serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--gold-light);
-  letter-spacing: .3px;
+    font-family:'Playfair Display',serif;
+    color:var(--lightgold);
+    font-size:24px;
+    letter-spacing:3px;
 }
 
 .nav-links {
-  display: flex;
-  align-items: center;
-  gap: 27px;
+    display:flex;
+    align-items:center;
+    gap:27px;
 }
 
 .nav-links a {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-  transition: .25s;
+    color:#ddd;
+    font-size:12px;
+    transition:.3s;
 }
 
-.nav-links a:hover {
-  color: var(--gold-light);
-}
-
-.nav-links .nav-cta {
-  background: var(--gold);
-  color: var(--navy);
-  padding: 10px 19px;
-  border-radius: 30px;
-}
-
-.nav-links .nav-cta:hover {
-  background: var(--gold-light);
-  color: var(--navy);
-}
+.nav-links a:hover { color:var(--gold); }
 
 .menu-btn {
-  display: none;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--white);
-  font-size: 25px;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  cursor: pointer;
+    display:none;
+    background:none;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    padding:7px 12px;
+    font-size:20px;
+    cursor:pointer;
 }
+
+/* COMMON */
+
+section {
+    padding:110px 8%;
+    scroll-margin-top:80px;
+}
+
+.container {
+    max-width:1150px;
+    margin:auto;
+}
+
+.section-label {
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:5px;
+    margin-bottom:15px;
+}
+
+.section-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(32px,5vw,48px);
+    margin-bottom:25px;
+}
+
+.gold { color:var(--gold); }
 
 /* HERO */
 
 .hero {
-  padding: 100px 0 90px;
-  position: relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:125px;
+    background:radial-gradient(ellipse at 80% 45%,rgba(28,83,65,.32),transparent 50%),linear-gradient(135deg,#071410,#102b21);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  align-items: center;
-  gap: 70px;
+.hero-content {
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    align-items:center;
+    gap:60px;
 }
 
-.eyebrow {
-  color: var(--gold-light);
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 22px;
+.hero-small {
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:11px;
+    margin-bottom:25px;
 }
 
-h1 {
-  font-family: "Playfair Display", serif;
-  font-size: clamp(42px, 6vw, 76px);
-  line-height: 1.12;
-  font-weight: 600;
+.hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(48px,7vw,85px);
+    line-height:1.1;
 }
 
-.name {
-  color: var(--gold-light);
-}
-
-.profession-box {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 25px 0;
-  flex-wrap: wrap;
-}
-
-.profession-label {
-  color: var(--muted);
-  font-size: 15px;
-}
-
-.profession-text {
-  color: var(--gold-light);
-  font-weight: 700;
-  font-size: 18px;
-  min-width: 150px;
-  transition: opacity .3s;
-}
+.hero h1 span { color:var(--lightgold); }
 
 .hero-description {
-  max-width: 560px;
-  color: var(--muted);
-  font-size: 15px;
-  margin-bottom: 32px;
+    color:var(--muted);
+    line-height:1.9;
+    max-width:520px;
+    margin:25px 0;
+    font-size:14px;
 }
 
 .hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
 }
 
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px 23px;
-  border-radius: 35px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .25s;
-  cursor: pointer;
-  position: relative;
-  z-index: 2;
+    display:inline-block;
+    padding:14px 25px;
+    border-radius:3px;
+    font-size:11px;
+    letter-spacing:1.5px;
+    transition:.35s;
+    cursor:pointer;
 }
 
-.btn-primary {
-  background: var(--gold);
-  color: var(--navy);
-}
-
-.btn-primary:hover {
-  background: var(--gold-light);
-  transform: translateY(-3px);
+.btn-gold {
+    background:var(--gold);
+    color:#101811;
 }
 
 .btn-outline {
-  border: 1px solid rgba(226,207,162,.45);
-  color: var(--gold-light);
+    border:1px solid var(--gold);
+    color:var(--lightgold);
 }
 
-.btn-outline:hover {
-  background: rgba(226,207,162,.1);
-  transform: translateY(-3px);
+.btn:hover {
+    transform:translateY(-4px);
+    box-shadow:0 8px 25px rgba(200,169,107,.2);
 }
 
-/* PROFILE PHOTO */
-
-.photo-area {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.profile-frame {
+    width:100%;
+    max-width:370px;
+    margin:auto;
+    padding:12px;
+    border:1px solid rgba(200,169,107,.5);
+    position:relative;
 }
 
-.photo-frame {
-  width: 100%;
-  max-width: 340px;
-  aspect-ratio: 4 / 5;
-  padding: 10px;
-  border: 1px solid rgba(200,169,107,.6);
-  border-radius: 22px;
-  background: rgba(255,255,255,.03);
-  box-shadow: 0 25px 70px rgba(0,0,0,.2);
-  overflow: hidden;
+.profile-frame:before {
+    content:"";
+    position:absolute;
+    width:70px;
+    height:70px;
+    border-top:2px solid var(--gold);
+    border-left:2px solid var(--gold);
+    top:-8px;
+    left:-8px;
 }
 
-.photo-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 14px;
+.profile-frame img {
+    width:100%;
+    display:block;
+    aspect-ratio:4/5;
+    object-fit:cover;
+    background:#18372b;
 }
 
-.photo-caption {
-  text-align: center;
-  margin-top: 18px;
-  color: var(--gold-light);
-  font-family: "Playfair Display", serif;
-  font-size: 20px;
+/* PROFESSION ROTATOR */
+
+.profession-box {
+    display:inline-flex;
+    align-items:center;
+    gap:13px;
+    margin-top:27px;
+    padding:13px 18px;
+    border:1px solid rgba(200,169,107,.35);
+    background:rgba(200,169,107,.06);
+    min-width:260px;
+    border-radius:4px;
 }
 
-.photo-subtitle {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 1px;
+.profession-icon {
+    color:var(--gold);
+    font-size:19px;
 }
 
-/* GENERAL SECTIONS */
-
-section {
-  padding: 85px 0;
+.profession-info small {
+    display:block;
+    font-size:9px;
+    color:var(--muted);
+    letter-spacing:2px;
+    margin-bottom:5px;
 }
 
-.section-head {
-  max-width: 680px;
-  margin-bottom: 42px;
+#profession {
+    display:block;
+    font-family:'Playfair Display',serif;
+    color:var(--lightgold);
+    font-size:16px;
+    transition:opacity .35s,transform .35s;
 }
 
-.section-kicker {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+#profession.changing {
+    opacity:0;
+    transform:translateY(7px);
 }
 
-.section-head h2 {
-  font-family: "Playfair Display", serif;
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1.2;
-  margin-bottom: 15px;
+/* SOCIAL CARDS */
+
+.social-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:40px;
 }
 
-.section-head p {
-  color: var(--muted);
-  font-size: 14px;
+.social-card {
+    padding:28px;
+    background:var(--bg2);
+    border:1px solid rgba(200,169,107,.18);
+    transition:transform .35s,border-color .35s;
 }
 
-/* FOLLOW */
-
-.follow-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
+.social-card:hover {
+    border-color:var(--gold);
+    transform:translateY(-6px);
 }
 
-.social-card,
-.contact-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 22px;
-  min-width: 0;
-  background: rgba(255,255,255,.035);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  transition: .25s;
-  cursor: pointer;
-  position: relative;
-  z-index: 2;
+.social-card h3 {
+    color:var(--lightgold);
+    margin-bottom:10px;
+    font-size:16px;
 }
 
-.social-card:hover,
-.contact-card:hover {
-  border-color: rgba(200,169,107,.65);
-  background: rgba(200,169,107,.07);
-  transform: translateY(-4px);
+.social-card p {
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:20px;
+    line-height:1.7;
 }
 
-.social-icon {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(200,169,107,.12);
-  color: var(--gold-light);
-  border-radius: 12px;
-  font-size: 22px;
-}
-
-.social-card strong,
-.contact-card strong {
-  display: block;
-  font-size: 14px;
-  color: var(--white);
-}
-
-.social-card small,
-.contact-card small {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-
-/* CONNECT */
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
+.social-card a {
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:1px;
 }
 
 /* ABOUT */
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
+.about { background:#0a1b15; }
+
+.about-text {
+    color:var(--muted);
+    max-width:850px;
+    line-height:2;
+    font-size:14px;
 }
 
-.panel {
-  padding: 32px;
-  background: rgba(255,255,255,.035);
-  border: 1px solid var(--border);
-  border-radius: 20px;
+/* SKILLS */
+
+.skills-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:35px;
 }
 
-.panel h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 24px;
-  margin-bottom: 15px;
-  color: var(--gold-light);
+.skill-card {
+    background:linear-gradient(145deg,#112d23,#0a1a14);
+    border:1px solid rgba(200,169,107,.2);
+    padding:30px 22px;
+    transition:transform .35s,border-color .35s;
 }
 
-.panel p {
-  color: var(--muted);
-  font-size: 14px;
+.skill-card:hover {
+    transform:translateY(-7px);
+    border-color:var(--gold);
 }
 
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 24px;
+.skill-number {
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:3px;
 }
 
-.skill {
-  padding: 8px 13px;
-  border-radius: 25px;
-  background: rgba(200,169,107,.1);
-  border: 1px solid rgba(200,169,107,.2);
-  color: var(--gold-light);
-  font-size: 11px;
+.skill-card h3 {
+    margin-top:20px;
+    font-family:'Playfair Display',serif;
+    font-size:20px;
 }
 
-/* SERVICES */
+/* PROJECTS */
 
-.services {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+.projects { background:var(--bg); }
+
+.project-grid {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:25px;
+    margin-top:40px;
 }
 
-.service {
-  padding: 28px;
-  background: rgba(255,255,255,.035);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  transition: .25s;
+.project-card {
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    background:linear-gradient(145deg,#112d23,#0a1a14);
+    border:1px solid rgba(200,169,107,.2);
+    transition:transform .35s,border-color .35s;
+    overflow:hidden;
 }
 
-.service:hover {
-  transform: translateY(-5px);
-  border-color: rgba(200,169,107,.5);
+.project-card:hover {
+    transform:translateY(-5px);
+    border-color:var(--gold);
 }
 
-.service-icon {
-  font-size: 30px;
-  margin-bottom: 18px;
+.project-visual {
+    min-height:280px;
+    background:radial-gradient(ellipse at center,rgba(200,169,107,.18),transparent 65%),linear-gradient(135deg,#102b21,#071410);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+    text-align:center;
+    border-right:1px solid rgba(200,169,107,.18);
 }
 
-.service h3 {
-  font-family: "Playfair Display", serif;
-  color: var(--gold-light);
-  font-size: 21px;
-  margin-bottom: 12px;
+.project-logo {
+    font-family:'Playfair Display',serif;
+    color:var(--lightgold);
+    font-size:clamp(24px,4vw,36px);
+    letter-spacing:3px;
 }
 
-.service p {
-  color: var(--muted);
-  font-size: 13px;
+.project-logo small {
+    display:block;
+    font-family:'DM Sans',sans-serif;
+    font-size:9px;
+    letter-spacing:4px;
+    color:var(--gold);
+    margin-top:15px;
+}
+
+.project-info {
+    padding:35px;
+    align-self:center;
+}
+
+.project-number {
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:4px;
+}
+
+.project-info h3 {
+    font-family:'Playfair Display',serif;
+    font-size:27px;
+    color:var(--lightgold);
+    margin:16px 0;
+}
+
+.project-info p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+}
+
+.project-buttons {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:25px;
+}
+
+.project-buttons .btn {
+    text-align:center;
+    padding:13px 17px;
+}
+
+/* CONTACT */
+
+.contact { background:#0a1b15; }
+
+.contact-box {
+    padding:45px;
+    border:1px solid rgba(200,169,107,.3);
+    background:#10251c;
+    text-align:center;
+}
+
+.contact-box p {
+    color:var(--muted);
+    margin:15px 0 25px;
+    line-height:1.8;
+}
+
+.contact-buttons {
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
 }
 
 /* FOOTER */
 
 footer {
-  border-top: 1px solid var(--border);
-  padding: 30px 0;
-  text-align: center;
-  background: rgba(0,0,0,.08);
-}
-
-.footer-name {
-  font-family: "Playfair Display", serif;
-  color: var(--gold-light);
-  font-size: 20px;
-  margin-bottom: 8px;
+    text-align:center;
+    padding:35px 15px;
+    background:#040c08;
+    border-top:1px solid rgba(200,169,107,.2);
 }
 
 footer p {
-  color: var(--muted);
-  font-size: 12px;
+    font-size:11px;
+    color:var(--muted);
+    line-height:2;
 }
 
-footer .designed {
-  margin-top: 7px;
-  color: var(--gold);
+footer span { color:var(--gold); }
+
+.replay-btn {
+    margin-top:18px;
+    padding:11px 22px;
+    background:rgba(200,169,107,.05);
+    border:1px solid rgba(200,169,107,.4);
+    border-radius:30px;
+    color:var(--lightgold);
+    font-size:10px;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.3s;
 }
 
-/* REVEAL ANIMATION */
-
-.reveal {
-  opacity: 1;
-  transform: none;
-}
-
-.reveal.reveal-ready {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity .65s ease, transform .65s ease;
-}
-
-.reveal.reveal-ready.visible {
-  opacity: 1;
-  transform: translateY(0);
+.replay-btn:hover {
+    background:var(--gold);
+    color:#071410;
 }
 
 /* MOBILE */
 
-@media (max-width: 850px) {
+@media(max-width:850px) {
 
-  .nav-inner {
-    min-height: 70px;
-  }
+    .menu-btn { display:block; }
 
-  .menu-btn {
-    display: block;
-  }
+    .nav-links {
+        display:none;
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:#091a12;
+        padding:25px;
+        flex-direction:column;
+        gap:25px;
+        border-bottom:1px solid var(--gold);
+    }
 
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 70px;
-    left: 0;
-    right: 0;
-    padding: 22px 5%;
-    background: var(--navy-light);
-    border-bottom: 1px solid var(--border);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 18px;
-  }
+    .nav-links.active { display:flex; }
 
-  .nav-links.open {
-    display: flex;
-  }
+    .hero-content {
+        grid-template-columns:1fr;
+        text-align:center;
+    }
 
-  .nav-links a {
-    padding: 8px 0;
-  }
+    .hero-description {
+        margin-left:auto;
+        margin-right:auto;
+    }
 
-  .nav-links .nav-cta {
-    text-align: center;
-  }
+    .hero-buttons { justify-content:center; }
 
-  .hero {
-    padding: 65px 0;
-  }
+    .profile-frame {
+        max-width:260px;
+        margin-top:25px;
+    }
 
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
+    .social-grid,
+    .skills-grid {
+        grid-template-columns:1fr 1fr;
+    }
 
-  .hero-content {
-    order: 1;
-  }
+    .project-card { grid-template-columns:1fr; }
 
-  .photo-area {
-    order: 2;
-  }
+    .project-visual {
+        min-height:220px;
+        border-right:none;
+        border-bottom:1px solid rgba(200,169,107,.18);
+    }
 
-  .photo-frame {
-    max-width: 280px;
-  }
-
-  .follow-grid,
-  .contact-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .services {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  section {
-    padding: 65px 0;
-  }
+    section { padding:85px 7%; }
 }
 
-@media (max-width: 520px) {
+@media(max-width:500px) {
 
-  .container {
-    width: 90%;
-  }
+    .social-grid,
+    .skills-grid {
+        grid-template-columns:1fr;
+    }
 
-  .follow-grid,
-  .contact-grid,
-  .services {
-    grid-template-columns: 1fr;
-  }
+    .intro-name { letter-spacing:5px; }
+    .intro-subtitle { letter-spacing:4px; }
+    .intro-caption { letter-spacing:2px; }
 
-  h1 {
-    font-size: 43px;
-  }
+    .contact-box { padding:30px 18px; }
+    .project-info { padding:25px 20px; }
+    .navbar { padding:17px 6%; }
+}
 
-  .hero-buttons {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .btn {
-    width: 100%;
-  }
-
-  .panel {
-    padding: 25px;
-  }
-
-  .social-card,
-  .contact-card {
-    padding: 18px;
-  }
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior:auto!important;
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- INTRO SCREEN -->
 
-<nav class="navbar">
-  <div class="container nav-inner">
+<div id="intro">
+    <canvas id="stars"></canvas>
+    <div class="ambient-glow"></div>
 
-    <a href="#home" class="logo">
-      Debtirtha.
-    </a>
+    <div class="intro-content">
+        <div class="orb">
+            <div class="orb-core"></div>
+            <div class="orb-ring"></div>
+            <div class="orb-ring second"></div>
+            <div class="orb-ring third"></div>
+        </div>
 
-    <button
-      class="menu-btn"
-      id="menuBtn"
-      aria-label="Open navigation"
-      aria-expanded="false"
-      type="button">
-      ☰
+        <h1 class="intro-name">DEBTIRTHA</h1>
+        <div class="intro-line"></div>
+
+        <p class="intro-subtitle">SAHA · OFFICIAL PORTFOLIO</p>
+        <p class="intro-caption">CREATIVITY · PASSION · PURPOSE</p>
+    </div>
+
+    <button class="intro-skip" id="skipIntro" type="button">
+        SKIP INTRO →
     </button>
+</div>
+
+<!-- NAVBAR -->
+
+<header>
+<nav class="navbar">
+
+    <a href="#home" class="logo">DS.</a>
+
+    <button class="menu-btn" id="menuBtn"
+    aria-label="Open navigation"
+    aria-expanded="false"
+    type="button">☰</button>
 
     <div class="nav-links" id="navLinks">
-      <a href="#follow">Follow Me</a>
-      <a href="#connect">Let's Connect</a>
-      <a href="#about">About</a>
-      <a href="#services">My Skills</a>
-      <a href="#connect" class="nav-cta">Contact</a>
+        <a href="#follow">Follow Me</a>
+        <a href="#connect">Let's Connect</a>
+        <a href="#about">About</a>
+        <a href="#services">My Skills</a>
+        <a href="#projects">My Projects</a>
+        <a href="#contact">Contact</a>
     </div>
 
-  </div>
 </nav>
-
-<!-- HERO -->
-
-<header class="hero" id="home">
-  <div class="container hero-grid">
-
-    <div class="hero-content">
-
-      <div class="eyebrow">
-        Welcome to my official portfolio
-      </div>
-
-      <h1>
-        Hi, I'm<br>
-        <span class="name">Debtirtha Saha</span>
-      </h1>
-
-      <div class="profession-box">
-        <span class="profession-label">I am a</span>
-        <span class="profession-text" id="professionText">
-          Violin Tutor
-        </span>
-      </div>
-
-      <p class="hero-description">
-        I bring creativity and practical skills together—from music and
-        photography to digital experiences, teaching and technical drawing.
-      </p>
-
-      <div class="hero-buttons">
-        <a class="btn btn-primary" href="#about">
-          Explore My World ↗
-        </a>
-
-        <a class="btn btn-outline" href="#connect">
-          Let's Connect
-        </a>
-      </div>
-
-    </div>
-
-    <div class="photo-area">
-
-      <div>
-        <div class="photo-frame">
-          <!-- UPDATED PROFILE IMAGE -->
-          <img
-            src="profile.jpg"
-            alt="Debtirtha Saha Profile"
-            loading="eager">
-        </div>
-
-        <div class="photo-caption">
-          Debtirtha Saha
-        </div>
-
-        <div class="photo-subtitle">
-          Creative • Curious • Professional
-        </div>
-      </div>
-
-    </div>
-
-  </div>
 </header>
+
+<!-- HERO / PROFILE -->
+
+<section class="hero" id="home">
+
+<div class="container hero-content">
+
+    <div>
+
+        <p class="hero-small">
+            WELCOME TO MY OFFICIAL WEBSITE
+        </p>
+
+        <h1>
+            DEBTIRTHA<br>
+            <span>SAHA.</span>
+        </h1>
+
+        <p class="hero-description">
+            A passionate individual exploring creativity,
+            technology, education and design.
+            Welcome to my personal digital space.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#about" class="btn btn-gold">
+                DISCOVER MORE
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                GET IN TOUCH
+            </a>
+        </div>
+
+        <div class="profession-box">
+            <span class="profession-icon">✦</span>
+
+            <div class="profession-info">
+                <small>MY PROFESSIONAL IDENTITY</small>
+                <span id="profession">Violin Tutor</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="profile-frame">
+
+        <!-- PROFILE IMAGE -->
+        <img src="profile.jpg"
+        alt="Debtirtha Saha Profile"
+        loading="eager">
+
+    </div>
+
+</div>
+</section>
 
 <!-- FOLLOW ME -->
 
 <section id="follow">
-  <div class="container">
+<div class="container">
 
-    <div class="section-head reveal">
-      <div class="section-kicker">Stay connected</div>
-      <h2>Follow Me</h2>
-      <p>
-        Follow my journey across social platforms and stay connected
-        with my latest updates.
-      </p>
-    </div>
+    <p class="section-label">SOCIAL PRESENCE</p>
 
-    <div class="follow-grid">
+    <h2 class="section-title">
+        Follow <span class="gold">Me.</span>
+    </h2>
 
-      <a class="social-card reveal"
-         href="https://www.instagram.com/d_e_b_t_i_r_t_h_a?lqvp=dzVzNzJpY3hhZm9x"
-         target="_blank"
-         rel="noopener noreferrer">
+    <div class="social-grid">
 
-        <span class="social-icon">◎</span>
+        <div class="social-card">
+            <h3>Instagram</h3>
+            <p>Follow my Instagram journey.</p>
+            <a href="https://instagram.com/d_e_b_t_i_r_t_h_a"
+            target="_blank" rel="noopener noreferrer">FOLLOW →</a>
+        </div>
 
-        <span>
-          <strong>Instagram</strong>
-          <small>Photos & updates</small>
-        </span>
-      </a>
+        <div class="social-card">
+            <h3>Threads</h3>
+            <p>Connect with me on Threads.</p>
+            <a href="https://www.threads.net/@d_e_b_t_i_r_t_h_a"
+            target="_blank" rel="noopener noreferrer">FOLLOW →</a>
+        </div>
 
-      <a class="social-card reveal"
-         href="https://www.threads.com/@d_e_b_t_i_r_t_h_a"
-         target="_blank"
-         rel="noopener noreferrer">
+        <div class="social-card">
+            <h3>X / Twitter</h3>
+            <p>Find me on X.</p>
+            <a href="https://x.com/Debtirtha_Saha"
+            target="_blank" rel="noopener noreferrer">FOLLOW →</a>
+        </div>
 
-        <span class="social-icon">@</span>
+        <div class="social-card">
+            <h3>Facebook Page</h3>
+            <p>Visit my official Facebook Page.</p>
+            <a href="https://www.facebook.com/profile.php?id=61573991201154"
+            target="_blank" rel="noopener noreferrer">VISIT →</a>
+        </div>
 
-        <span>
-          <strong>Threads</strong>
-          <small>Thoughts & conversations</small>
-        </span>
-      </a>
+        <div class="social-card">
+            <h3>Snapchat</h3>
+            <p>Connect with me on Snapchat.</p>
+            <a href="https://www.snapchat.com/add/debtirtha_saha"
+            target="_blank" rel="noopener noreferrer">ADD ME →</a>
+        </div>
 
-      <a class="social-card reveal"
-         href="https://x.com/Debtirtha_Saha"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <span class="social-icon">𝕏</span>
-
-        <span>
-          <strong>Twitter / X</strong>
-          <small>Updates & posts</small>
-        </span>
-      </a>
-
-      <a class="social-card reveal"
-         href="https://www.facebook.com/share/1CoBjVqx5g/"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <span class="social-icon">f</span>
-
-        <span>
-          <strong>Facebook Profile</strong>
-          <small>Connect with me</small>
-        </span>
-      </a>
-
-      <a class="social-card reveal"
-         href="https://www.facebook.com/profile.php?id=61573991201154&mibextid=ZbWKwL"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <span class="social-icon">f</span>
-
-        <span>
-          <strong>Facebook Page</strong>
-          <small>My official page</small>
-        </span>
-      </a>
-
-      <a class="social-card reveal"
-         href="https://www.snapchat.com/add/debtirtha_saha?share_id=QYn3zsZF11k&locale=en-GB"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <span class="social-icon">👻</span>
-
-        <span>
-          <strong>Snapchat</strong>
-          <small>Snaps & stories</small>
-        </span>
-      </a>
+        <div class="social-card">
+            <h3>My Portfolio</h3>
+            <p>Explore my professional journey.</p>
+            <a href="#about">EXPLORE →</a>
+        </div>
 
     </div>
-  </div>
+</div>
 </section>
 
 <!-- LET'S CONNECT -->
 
 <section id="connect">
-  <div class="container">
+<div class="container">
 
-    <div class="section-head reveal">
-      <div class="section-kicker">Let's talk</div>
-      <h2>Let's Connect</h2>
-      <p>
-        Have an idea, a project, or simply want to say hello?
-        Feel free to reach out.
-      </p>
-    </div>
+    <p class="section-label">STAY CONNECTED</p>
 
-    <div class="contact-grid">
+    <h2 class="section-title">
+        Let's <span class="gold">Connect.</span>
+    </h2>
 
-      <a class="contact-card reveal"
-         href="mailto:sahadebtirtha99@gmail.com">
+    <div class="social-grid">
 
-        <span class="social-icon">✉</span>
-
-        <span>
-          <strong>Gmail</strong>
-          <small>sahadebtirtha99@gmail.com</small>
-        </span>
-      </a>
-
-      <a class="contact-card reveal"
-         href="https://wa.me/919474842412"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        <span class="social-icon">☏</span>
-
-        <span>
-          <strong>WhatsApp</strong>
-          <small>Message me directly</small>
-        </span>
-      </a>
-
-      <a class="contact-card reveal"
-         href="tel:+919474842412">
-
-        <span class="social-icon">☎</span>
-
-        <span>
-          <strong>Contact Number</strong>
-          <small>+91 94748 42412</small>
-        </span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-
-<section id="about">
-  <div class="container">
-
-    <div class="section-head reveal">
-      <div class="section-kicker">A little about me</div>
-      <h2>Creativity meets precision.</h2>
-      <p>
-        Different interests, one curious mind. I enjoy learning,
-        creating and turning ideas into something meaningful.
-      </p>
-    </div>
-
-    <div class="about-grid">
-
-      <article class="panel reveal">
-        <h3>My Journey</h3>
-
-        <p>
-          From teaching violin and capturing moments to building websites,
-          teaching English and working with technical drawings, every field
-          helps me explore a different side of creativity.
-        </p>
-      </article>
-
-      <article class="panel reveal">
-        <h3>My Interests</h3>
-
-        <p>
-          I value patience, detail, creativity and continuous improvement.
-          Whether it is a melody, a photograph, a web page or a drawing,
-          I aim to make every piece thoughtful.
-        </p>
-
-        <div class="skill-list">
-          <span class="skill">Music</span>
-          <span class="skill">Web Design</span>
-          <span class="skill">Photography</span>
-          <span class="skill">Technical Drawing</span>
-          <span class="skill">Teaching</span>
+        <div class="social-card">
+            <h3>WhatsApp</h3>
+            <p>Let's have a conversation.</p>
+            <a href="https://wa.me/919474842412"
+            target="_blank" rel="noopener noreferrer">CHAT NOW →</a>
         </div>
-      </article>
+
+        <div class="social-card">
+            <h3>Email</h3>
+            <p>For professional communication.</p>
+            <a href="mailto:sahadebtirtha99@gmail.com">SEND EMAIL →</a>
+        </div>
+
+        <div class="social-card">
+            <h3>Phone</h3>
+            <p>Get in touch directly.</p>
+            <a href="tel:+919474842412">CALL NOW →</a>
+        </div>
 
     </div>
-  </div>
+</div>
 </section>
 
-<!-- PROFESSIONAL SKILLS -->
+<!-- ABOUT ME -->
+
+<section class="about" id="about">
+<div class="container">
+
+    <p class="section-label">A LITTLE ABOUT ME</p>
+
+    <h2 class="section-title">
+        Who <span class="gold">I Am.</span>
+    </h2>
+
+    <p class="about-text">
+        Hello! I am Debtirtha Saha.
+
+        I am passionate about learning, creativity,
+        technology and sharing knowledge.
+
+        My interests include teaching, website development,
+        photography and technical drawing.
+
+        I believe in continuous learning, creative thinking
+        and building something meaningful through dedication
+        and hard work.
+
+        This website is my personal portfolio, where you can
+        explore my skills, interests and professional presence.
+    </p>
+
+</div>
+</section>
+
+<!-- MY SKILLS -->
 
 <section id="services">
-  <div class="container">
+<div class="container">
 
-    <div class="section-head reveal">
-      <div class="section-kicker">What I do</div>
-      <h2>My Professional Skills</h2>
-      <p>
-        A combination of creativity, knowledge and practical experience.
-      </p>
-    </div>
+    <p class="section-label">WHAT I DO</p>
 
-    <div class="services">
+    <h2 class="section-title">
+        My <span class="gold">Skills.</span>
+    </h2>
 
-      <article class="service reveal">
-        <div class="service-icon">🎻</div>
-        <h3>Violin Tutor</h3>
-        <p>
-          Helping learners explore music, rhythm and the joy of playing violin.
-        </p>
-      </article>
+    <div class="skills-grid">
 
-      <article class="service reveal">
-        <div class="service-icon">🌐</div>
-        <h3>Website Maker</h3>
-        <p>
-          Creating clean, responsive and professional websites.
-        </p>
-      </article>
+        <div class="skill-card">
+            <span class="skill-number">01 / EDUCATION</span>
+            <h3>Violin Tutor</h3>
+        </div>
 
-      <article class="service reveal">
-        <div class="service-icon">📸</div>
-        <h3>Photographer</h3>
-        <p>
-          Capturing moments, details and stories through photography.
-        </p>
-      </article>
+        <div class="skill-card">
+            <span class="skill-number">02 / TECHNOLOGY</span>
+            <h3>Website Maker</h3>
+        </div>
 
-      <article class="service reveal">
-        <div class="service-icon">📐</div>
-        <h3>Civil Draughtsman</h3>
-        <p>
-          Technical drawing with attention to accuracy and detail.
-        </p>
-      </article>
+        <div class="skill-card">
+            <span class="skill-number">03 / CREATIVITY</span>
+            <h3>Photographer</h3>
+        </div>
 
-      <article class="service reveal">
-        <div class="service-icon">📖</div>
-        <h3>English Tutor</h3>
-        <p>
-          Supporting learners in English language and communication.
-        </p>
-      </article>
+        <div class="skill-card">
+            <span class="skill-number">04 / TECHNICAL</span>
+            <h3>Civil Draughtsman</h3>
+        </div>
+
+        <div class="skill-card">
+            <span class="skill-number">05 / EDUCATION</span>
+            <h3>English Tutor</h3>
+        </div>
 
     </div>
-  </div>
+</div>
+</section>
+
+<!-- MY PROJECTS -->
+
+<section class="projects" id="projects">
+<div class="container">
+
+    <p class="section-label">MY CREATIVE WORK</p>
+
+    <h2 class="section-title">
+        My <span class="gold">Projects.</span>
+    </h2>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+
+            <div class="project-visual">
+                <div class="project-logo">
+                    BHUGAL PRAYAS
+                    <small>LEARN · EXPLORE · ACHIEVE</small>
+                    <small>BY PINTU ROY</small>
+                </div>
+            </div>
+
+            <div class="project-info">
+
+                <span class="project-number">
+                    PROJECT 01 / EDUCATION
+                </span>
+
+                <h3>BHUGAL PRAYAS</h3>
+
+                <p>
+                    BHUGAL PRAYAS is an educational Geography
+                    learning platform by Pintu Roy. The platform
+                    provides learning resources, Geography classes
+                    and online examination facilities.
+
+                    Explore the official website and access
+                    the examination results through the links below.
+                </p>
+
+                <div class="project-buttons">
+
+                    <a href="https://pinturoy-geography.github.io/BHUGAL-PRAYAS/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-gold">
+                        VISIT WEBSITE →
+                    </a>
+
+                    <a href="https://pinturoy-geography.github.io/BHUGALPRAYAS-RESULTS/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline">
+                        VIEW RESULTS →
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+<div class="container">
+
+    <p class="section-label">GET IN TOUCH</p>
+
+    <h2 class="section-title">
+        Contact <span class="gold">Me.</span>
+    </h2>
+
+    <div class="contact-box">
+
+        <h2 class="section-title">
+            Let's Work <span class="gold">Together.</span>
+        </h2>
+
+        <p>
+            Have a question, an idea or a project in mind?
+            Feel free to connect with me.
+            I would be happy to hear from you.
+        </p>
+
+        <div class="contact-buttons">
+
+            <a href="mailto:sahadebtirtha99@gmail.com"
+            class="btn btn-gold">EMAIL ME →</a>
+
+            <a href="https://wa.me/919474842412"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline">WHATSAPP →</a>
+
+            <a href="tel:+919474842412"
+            class="btn btn-outline">CALL ME →</a>
+
+        </div>
+    </div>
+</div>
 </section>
 
 <!-- FOOTER -->
 
 <footer>
-  <div class="container">
 
-    <div class="footer-name">
-      Debtirtha Saha
-    </div>
+    <p style="font-family:'Playfair Display',serif;color:var(--lightgold);font-size:21px;letter-spacing:3px;">
+        DEBTIRTHA SAHA
+    </p>
 
     <p>
-      © <span id="year"></span> Debtirtha Saha. All rights reserved.
+        © 2025 DEBTIRTHA SAHA. ALL RIGHTS RESERVED.
     </p>
 
-    <p class="designed">
-      Designed by Debtirtha Saha.
+    <p>
+        Designed by <span>Debtirtha Saha</span>
     </p>
 
-  </div>
+    <button class="replay-btn" id="replayIntro" type="button">
+        ↻ REPLAY INTRO
+    </button>
+
 </footer>
 
 <script>
+
+/* CINEMATIC INTRO CONTROL */
+
+const intro = document.getElementById("intro");
+const skipButton = document.getElementById("skipIntro");
+const replayButton = document.getElementById("replayIntro");
+
+let introTimer;
+let introFinished = false;
+
+function finishIntro() {
+
+    if (introFinished) return;
+
+    introFinished = true;
+    clearTimeout(introTimer);
+
+    intro.classList.add("hide");
+
+    setTimeout(() => {
+        intro.style.display = "none";
+    }, 1850);
+}
+
+skipButton.addEventListener("click", finishIntro);
+
+function startIntroTimer() {
+    clearTimeout(introTimer);
+
+    introTimer = setTimeout(() => {
+        finishIntro();
+    }, 7500);
+}
+
+startIntroTimer();
+
+/* REPLAY INTRO */
+
+function replayIntro() {
+
+    clearTimeout(introTimer);
+    introFinished = false;
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+    intro.style.display = "flex";
+    intro.classList.remove("hide");
+
+    const animatedElements = [
+        ".intro-content",
+        ".orb-core",
+        ".orb-ring",
+        ".intro-name",
+        ".intro-line",
+        ".intro-subtitle",
+        ".intro-caption",
+        ".ambient-glow"
+    ];
+
+    animatedElements.forEach(selector => {
+
+        document.querySelectorAll(selector).forEach(element => {
+
+            element.style.animation = "none";
+            void element.offsetWidth;
+            element.style.animation = "";
+
+        });
+
+    });
+
+    startIntroTimer();
+}
+
+replayButton.addEventListener("click", replayIntro);
+
+/* STAR BACKGROUND ANIMATION */
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+let animationFrame;
+
+function resizeCanvas() {
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    stars = [];
+
+    const total = Math.min(
+        160,
+        Math.floor(window.innerWidth * window.innerHeight / 5500)
+    );
+
+    for (let i = 0; i < total; i++) {
+        stars.push({
+            x:Math.random() * window.innerWidth,
+            y:Math.random() * window.innerHeight,
+            radius:Math.random() * 1.4 + .3,
+            speed:Math.random() * .35 + .08,
+            opacity:Math.random() * .7 + .2
+        });
+    }
+}
+
+function drawStars() {
+
+    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+    stars.forEach(star => {
+
+        star.y -= star.speed;
+
+        if (star.y < 0) {
+            star.y = window.innerHeight;
+            star.x = Math.random() * window.innerWidth;
+        }
+
+        ctx.beginPath();
+
+        ctx.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = `rgba(226,207,162,${star.opacity})`;
+        ctx.fill();
+
+    });
+
+    animationFrame = requestAnimationFrame(drawStars);
+}
+
+resizeCanvas();
+drawStars();
+
+window.addEventListener("resize", resizeCanvas);
 
 /* MOBILE NAVIGATION */
 
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
-menuBtn.addEventListener("click", function () {
+menuBtn.addEventListener("click", () => {
 
-  navLinks.classList.toggle("open");
+    const isOpen = navLinks.classList.toggle("active");
 
-  const isOpen = navLinks.classList.contains("open");
+    menuBtn.textContent = isOpen ? "✕" : "☰";
 
-  menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+    );
 
-  menuBtn.setAttribute(
-    "aria-label",
-    isOpen ? "Close navigation" : "Open navigation"
-  );
-
-  menuBtn.textContent = isOpen ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", isOpen);
 
 });
 
-/* CLOSE MENU AFTER CLICKING A LINK */
+document.querySelectorAll(".nav-links a").forEach(link => {
 
-document.querySelectorAll("#navLinks a").forEach(function (link) {
+    link.addEventListener("click", () => {
 
-  link.addEventListener("click", function () {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-label","Open navigation");
+        menuBtn.setAttribute("aria-expanded","false");
 
-    navLinks.classList.remove("open");
-
-    menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.setAttribute("aria-label", "Open navigation");
-    menuBtn.textContent = "☰";
-
-  });
+    });
 
 });
 
-/* AUTO-ROTATING PROFESSION */
+/* PROFESSION AUTO ROTATOR */
 
 const professions = [
-  "Violin Tutor",
-  "Website Maker",
-  "Photographer",
-  "Civil Draughtsman",
-  "English Tutor"
+    "Violin Tutor",
+    "Website Maker",
+    "Photographer",
+    "Civil Draughtsman",
+    "English Tutor"
 ];
 
-const professionText = document.getElementById("professionText");
-
 let professionIndex = 0;
+const profession = document.getElementById("profession");
 
-setInterval(function () {
+setInterval(() => {
 
-  professionText.style.opacity = "0";
+    profession.classList.add("changing");
 
-  setTimeout(function () {
+    setTimeout(() => {
 
-    professionIndex =
-      (professionIndex + 1) % professions.length;
+        professionIndex =
+            (professionIndex + 1) % professions.length;
 
-    professionText.textContent =
-      professions[professionIndex];
+        profession.textContent = professions[professionIndex];
 
-    professionText.style.opacity = "1";
+        profession.classList.remove("changing");
 
-  }, 300);
+    }, 350);
 
-}, 2300);
-
-/* FOOTER YEAR */
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-/* SAFE REVEAL ANIMATION */
-
-if ("IntersectionObserver" in window) {
-
-  const revealElements =
-    document.querySelectorAll(".reveal");
-
-  revealElements.forEach(function (element) {
-    element.classList.add("reveal-ready");
-  });
-
-  const observer = new IntersectionObserver(
-    function (entries) {
-
-      entries.forEach(function (entry) {
-
-        if (entry.isIntersecting) {
-
-          entry.target.classList.add("visible");
-
-          observer.unobserve(entry.target);
-
-        }
-
-      });
-
-    },
-    {
-      threshold: 0.12
-    }
-  );
-
-  revealElements.forEach(function (element) {
-    observer.observe(element);
-  });
-
-}
+}, 2500);
 
 </script>
 
